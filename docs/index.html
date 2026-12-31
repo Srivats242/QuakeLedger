@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>QuakeLedger · Global activity</title
+  ><link rel="stylesheet" href="style.css" />
+  <main>
+    <nav>
+      <b>QuakeLedger</b
+      ><a href="https://github.com/Srivats242/QuakeLedger"
+        >Pipeline & source ↗</a
+      >
+    </nav>
+    <div class="tag">USGS / M2.5+ / Past week</div>
+    <header>
+      <h1>Seismic activity</h1>
+      <button id="sync" class="primary">Refresh from USGS</button>
+    </header>
+    <p id="statusText" role="status">Loading PostgreSQL snapshot…</p>
+    <div class="row">
+      <input
+        id="search"
+        type="search"
+        placeholder="Filter by location"
+        aria-label="Location"
+      /><label
+        >Magnitude
+        <select id="mag">
+          <option>2.5</option>
+          <option>3</option>
+          <option>4</option>
+          <option>5</option>
+          <option>6</option></select
+        >+</label
+      ><button id="download">Export JSON ↓</button>
+    </div>
+    <div id="summary" class="grid"></div>
+    <section>
+      <h2>Events by day · UTC</h2>
+      <div id="plot"></div>
+    </section>
+    <section>
+      <div class="row">
+        <h2>Event catalog</h2>
+        <select aria-label="Sort events" id="sort">
+          <option value="occurred">Newest first</option>
+          <option value="mag">Largest first</option>
+          <option value="depth">Deepest first</option>
+        </select>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>UTC</th>
+              <th>Location</th>
+              <th>Magnitude</th>
+              <th>Depth</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <button hidden id="more">Show more</button>
+    </section>
+    <footer>
+      Source ·
+      <a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php"
+        >USGS Earthquake Hazards Program</a
+      >. Catalog entries may be revised. Refresh updates this tab only.
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</html>
