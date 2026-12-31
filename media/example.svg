@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 318" width="1000" height="318" role="img"><title>Daily event counts from the saved USGS snapshot</title>
+<rect x="0" y="0" width="1000" height="318" fill="#112138" rx="16"/>
+<text x="32" y="37" fill="#60e1c4" font-size="16" font-family="Arial, Helvetica, sans-serif" text-anchor="start" font-weight="700">QUAKELEDGER    /    POSTGRESQL  /  SEVEN MOST RECENT UTC DATES</text>
+<text x="32" y="78" fill="#eff6ff" font-size="30" font-family="Arial, Helvetica, sans-serif" text-anchor="start" font-weight="700">Daily event counts from the saved USGS snapshot</text>
+<rect x="65" y="117.6" width="74" height="140.4" fill="#60e1c4" rx="3"/>
+<text x="102" y="106.6" fill="#eff6ff" font-size="20" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="700">90</text>
+<text x="102" y="291" fill="#b3c6de" font-size="18" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="500">12 / 25</text>
+<rect x="197" y="184.68" width="74" height="73.32000000000001" fill="#60e1c4" rx="3"/>
+<text x="234" y="173.68" fill="#eff6ff" font-size="20" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="700">47</text>
+<text x="234" y="291" fill="#b3c6de" font-size="18" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="500">12 / 26</text>
+<rect x="329" y="183.12" width="74" height="74.88" fill="#60e1c4" rx="3"/>
+<text x="366" y="172.12" fill="#eff6ff" font-size="20" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="700">48</text>
+<text x="366" y="291" fill="#b3c6de" font-size="18" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="500">12 / 27</text>
+<rect x="461" y="189.36" width="74" height="68.64" fill="#60e1c4" rx="3"/>
+<text x="498" y="178.36" fill="#eff6ff" font-size="20" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="700">44</text>
+<text x="498" y="291" fill="#b3c6de" font-size="18" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="500">12 / 28</text>
+<rect x="593" y="195.6" width="74" height="62.400000000000006" fill="#60e1c4" rx="3"/>
+<text x="630" y="184.6" fill="#eff6ff" font-size="20" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="700">40</text>
+<text x="630" y="291" fill="#b3c6de" font-size="18" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="500">12 / 29</text>
+<rect x="725" y="142.56" width="74" height="115.44" fill="#60e1c4" rx="3"/>
+<text x="762" y="131.56" fill="#eff6ff" font-size="20" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="700">74</text>
+<text x="762" y="291" fill="#b3c6de" font-size="18" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="500">12 / 30</text>
+<rect x="857" y="209.64" width="74" height="48.36" fill="#90bdff" rx="3"/>
+<text x="894" y="198.64" fill="#eff6ff" font-size="20" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="700">31</text>
+<text x="894" y="291" fill="#b3c6de" font-size="18" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="500">12 / 31</text>
+</svg>
