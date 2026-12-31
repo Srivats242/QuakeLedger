@@ -1,8 +1,12 @@
 # QuakeLedger
 
-**[Open the browser demo](https://srivats242.github.io/QuakeLedger/)**
+**[Live demo on Render](https://quakeledger.onrender.com/)** · [GitHub Pages backup](https://srivats242.github.io/QuakeLedger/)
 
-Explore earthquakes from the past seven days by location and magnitude. The browser shows a timestamped PostgreSQL snapshot and can request a fresh feed from USGS.
+Sync the USGS feed and filter the PostgreSQL data in Streamlit. The backup reads a saved snapshot and can refresh the current tab from USGS.
+
+The free Render service may take about a minute to wake up. Use the backup for immediate access.
+
+Explore earthquakes from the past seven days by location and magnitude.
 
 ## How it works
 
