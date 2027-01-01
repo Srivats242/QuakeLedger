@@ -2,17 +2,28 @@
 
 **[Live demo on Render](https://quakeledger.onrender.com/)** · [GitHub Pages backup](https://srivats242.github.io/QuakeLedger/) · [Test runs](https://github.com/Srivats242/QuakeLedger/actions/workflows/check.yml)
 
-QuakeLedger turns a changing earthquake feed into a searchable seven-day map and an audit trail of each load. On the first recorded run, the pipeline accepted **385 USGS events** with zero rejections. Replaying the same feed twice changed **zero event rows** both times.
+QuakeLedger maps a week of earthquakes reported by the U.S. Geological Survey (USGS). You can filter by location or magnitude and check whether new reports changed the database. On the first recorded run, the pipeline accepted **385 USGS events** with zero rejections. Replaying the same feed twice changed **zero event rows** both times.
 
 [![Daily event counts for the seven latest UTC dates in the saved snapshot. December 25 has 90 events and December 31 has 31.](media/example.svg)](https://quakeledger.onrender.com/)
 
-## Explore a week of earthquakes
+## Choose a demo
 
-1. Open the Render app and select **Sync USGS**. Open **Pipeline history** to compare accepted, rejected and changed counts.
+| If you want to… | Open | First step |
+| --- | --- | --- |
+| See the map and update the database | [Live demo on Render](https://quakeledger.onrender.com/) | Choose **Sync USGS** after the service starts. |
+| Browse immediately with no account | [GitHub Pages backup](https://srivats242.github.io/QuakeLedger/) | Choose **Magnitude 5+** and sort by **Largest first**. Refreshing from USGS changes only this tab. |
+
+## Explore the live map
+
+1. After syncing, check the event count, highest magnitude and median depth. Depth is measured in kilometers below the surface.
 2. Raise **Minimum magnitude** to 5.0. The map, daily totals and table now describe the same filtered set. Try `Alaska` in **Location contains** and clear it if there are no matches.
-3. Select **Download data** to save the filtered records as JSON.
+3. Select **Download data** to save the filtered records as a JSON file, then expand **Pipeline history** to inspect the refresh.
 
-Render can take about a minute to wake up. The [backup](https://srivats242.github.io/QuakeLedger/) opens a [saved snapshot](docs/week.json) immediately. Refreshing the backup fetches data for the current tab only. The Render version runs Streamlit against PostgreSQL.
+Render may take a minute to start. The [backup](https://srivats242.github.io/QuakeLedger/) opens a [saved snapshot](docs/week.json) immediately. Check the feed timestamp before interpreting the numbers.
+
+### Why can 385 accepted events mean zero changes?
+
+**Accepted** counts reports that passed validation. **Rejected** counts malformed reports. **Changed** counts new events and newer corrections written to the database. If the same file arrives twice, the second load can accept every report without changing any events. A fresh download may include corrections, so its counts can differ.
 
 ## How a revised earthquake reaches the map
 
@@ -47,7 +58,7 @@ The [Python client](pipeline.py) reads the [USGS magnitude 2.5+ weekly feed](htt
 | `loads` | One successful batch with the feed timestamp and three counts | A replay still creates an audit row. Counts describe the batch as a whole. |
 | `daily_activity` | A UTC date across retained observations | The view groups by occurrence time and computes count, peak magnitude and mean depth. |
 
-Validation checks point geometry, coordinate ranges, numeric bounds and IDs. A batch with no valid points fails before writing. A transaction lock serializes writes. If a refresh fails, the [dashboard](dashboard.py) tries to show the last successful load.
+Validation checks point geometry, coordinate ranges, numeric bounds and IDs. A batch with no valid points fails before writing. A database lock makes concurrent imports take turns writing changes. If a refresh fails, the [dashboard](dashboard.py) tries to show the last successful load.
 
 ## Reproduce the daily summary
 
